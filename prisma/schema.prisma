@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url = env("DATABASE_URL")
+}
+
+model User {
+  id        Int                  @id @default(autoincrement())
+  name      String
+  email     String               @unique
+  password  String
+  createdAt DateTime             @default(now())
+  updatedAt DateTime             @updatedAt
+  resetTokens PasswordResetToken[]
+}
+
+model PasswordResetToken {
+  id        Int      @id @default(autoincrement())
+  token     String   @unique
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+model Client {
+  id            Int            @id @default(autoincrement())
+  name          String
+  email         String?
+  phone         String
+  cpfCnpj       String?
+  address       String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  serviceOrders ServiceOrder[]
+}
+
+model ServiceOrder {
+  id                 Int      @id @default(autoincrement())
+  clientId           Int
+  equipmentType      String
+  equipmentBrand     String?
+  equipmentModel     String?
+  reportedProblem    String
+  diagnosis          String?
+  serviceDescription String?
+  status             String   @default("ABERTA")
+  estimatedValue     Float?
+  finalValue         Float?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  client             Client   @relation(fields: [clientId], references: [id])
+}
+
