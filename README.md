@@ -1,4 +1,8 @@
 # Sistema GTI API
+O Sistema GTI (Gerenciamento de Tecnologia da Informação) foi planejado para facilitar o gerenciamento dos serviços de suporte técnico e manutenção de equipamentos de informática, como computadores e impressoras. O sistema permite controlar o cadastro de clientes, registrar e acompanhar ordens de serviço, documentar problemas relatados, diagnósticos e soluções aplicadas, além de acompanhar o andamento dos atendimentos. Seu objetivo é organizar os processos de suporte técnico, centralizar informações e tornar o gerenciamento dos serviços mais eficiente.
+
+## Empresa parceira
+M-TECH ASSISTÊNCIA TÉCNICA EM T.I E IMPRESSORAS
 
 ## Integrantes
 
